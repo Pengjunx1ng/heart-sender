@@ -1,0 +1,217 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  color: #44202e;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.72), transparent 28%),
+    linear-gradient(135deg, #ffe3ed 0%, #ffd0e5 42%, #ffc0d4 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px;
+}
+
+.love-card {
+  width: min(100%, 1040px);
+  padding: clamp(28px, 4vw, 44px);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 24px 70px rgba(172, 54, 100, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #a13e68;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: #7e244c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.subtitle {
+  margin: 16px 0 34px;
+  color: #7a3d55;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.heart-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.heart-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 12px 24px rgba(138, 35, 80, 0.2);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.heart-button span {
+  font-size: 1.32rem;
+  line-height: 1;
+}
+
+.heart-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 32px rgba(138, 35, 80, 0.26);
+  filter: saturate(1.08);
+}
+
+.heart-button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 8px 18px rgba(138, 35, 80, 0.18);
+}
+
+.heart-button:focus-visible {
+  outline: 3px solid rgba(126, 36, 76, 0.35);
+  outline-offset: 4px;
+}
+
+.red {
+  background: linear-gradient(135deg, #ff4f6f, #d91f48);
+}
+
+.pink {
+  background: linear-gradient(135deg, #ff7db9, #e43d91);
+}
+
+.purple {
+  background: linear-gradient(135deg, #9b6dff, #6b3fd6);
+}
+
+.sparkle {
+  background: linear-gradient(135deg, #ff92c8, #ffb347);
+}
+
+.rainbow {
+  background: linear-gradient(135deg, #ff5f8f, #ffc857 34%, #70d6ff 68%, #9b6dff);
+}
+
+.floating-heart {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: float-love var(--duration) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+  filter: drop-shadow(0 10px 14px rgba(126, 36, 76, 0.2));
+}
+
+@keyframes float-love {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--start-x), var(--start-y), 0) scale(0.55) rotate(0deg);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  72% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(var(--start-x) + var(--drift)),
+        calc(var(--start-y) - var(--rise)),
+        0
+      )
+      scale(var(--scale))
+      rotate(var(--rotation));
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding: 22px;
+  }
+
+  .love-card {
+    border-radius: 22px;
+  }
+
+  .heart-button {
+    flex: 1 1 210px;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-shell {
+    align-items: stretch;
+    padding: 18px;
+  }
+
+  .love-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 36px);
+    padding: 28px 18px;
+  }
+
+  .subtitle {
+    margin-bottom: 28px;
+  }
+
+  .heart-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .heart-button {
+    width: 100%;
+    min-height: 58px;
+    padding: 16px 18px;
+  }
+}
